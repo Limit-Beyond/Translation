@@ -64,6 +64,69 @@ ai-translator/
 └── README.md
 ```
 
+## Phase 2: Web MVP
+
+### 运行 Web 应用
+
+**终端 1：启动后端**
+
+```bash
+cd backend
+python -m uvicorn main:app --reload --port 8000
+```
+
+**终端 2：启动前端**
+
+```bash
+cd frontend
+npm run dev
+```
+
+打开浏览器访问 http://localhost:5173
+
+### Phase 2 功能清单
+
+- [x] REQ-2.1: FastAPI 后端 POST /api/translate，SSE 流式输出
+- [x] REQ-2.2: 前端打字机效果，逐 chunk 渲染
+- [x] REQ-2.3: 左右双栏 UI，语言选择器（中/英/日/韩/法）
+- [x] REQ-2.4: 翻译按钮 + loading 态 + spinner
+- [x] REQ-2.5: 错误边界，后端 429/超时/空返回 → 前端 toast 提示
+- [x] REQ-2.6: 一键交换源↔目标语言，清空按钮
+- [x] REQ-2.7: Vite proxy 配置，前后端一键启动
+
+## 项目结构
+
+```
+ai-translator/
+├── .env                  # API Key（不提交到 git）
+├── .env.example          # 变量模板
+├── .gitignore            # 排除 .env / venv / node_modules
+├── requirements.txt      # Python 依赖
+├── backend/
+│   ├── main.py              # FastAPI 应用入口
+│   ├── routers/
+│   │   └── translate.py      # /api/translate (SSE)
+│   ├── services/
+│   │   └── translator.py     # 翻译编排逻辑
+│   ├── llm_client.py        # LLM 底层调用（支持 stream=True）
+│   ├── prompts.py           # Prompt 模板
+│   └── cli.py               # CLI 入口（Phase 1 保留）
+└── frontend/                 # Vite + React + TS + Tailwind
+    ├── package.json
+    ├── vite.config.ts
+    ├── tailwind.config.js
+    └── src/
+        ├── main.tsx
+        ├── App.tsx
+        ├── index.css
+        ├── constants.ts
+        ├── components/
+        │   ├── TranslateBox.tsx
+        │   └── LanguageSelect.tsx
+        └── hooks/
+            └── useTranslate.ts
+```
+
 ## Phase 1 功能清单
 
 - [x] REQ-1.1: 从 `.env` 读取 API Key，缺失时报错提示
