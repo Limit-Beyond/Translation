@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(source:*)",
+      "Bash(find venv:*)",
+      "Bash(venv/Scripts/python.exe backend/cli.py \"Hello world\" --to 中文)",
+      "Bash(venv/Scripts/python.exe -c \"import sys; print\\(sys.stdout.encoding\\)\")",
+      "Bash(PYTHONIOENCODING=utf-8 venv/Scripts/python.exe backend/cli.py \"Hello world\" --to 中文)",
+      "Bash(venv/Scripts/python.exe backend/cli.py \"你好，世界\" --from 中文 --to 英文)",
+      "Bash(venv/Scripts/python.exe backend/cli.py \"Hello world\" --to 日文)"
+    ]
+  }
+}
