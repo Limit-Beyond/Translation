@@ -21,7 +21,8 @@
       "Bash(D:/Application/pythonProj/lesson-exercise/Translation/venv/Scripts/python.exe -c \"\nimport urllib.request, json\n\ndata = json.dumps\\({'text': 'Hello world', 'source_lang': '英文', 'target_lang': '中文'}\\).encode\\(\\)\nreq = urllib.request.Request\\('http://localhost:8000/api/translate', data=data, headers={'Content-Type': 'application/json'}\\)\nwith urllib.request.urlopen\\(req\\) as resp:\n    print\\(resp.read\\(\\).decode\\(\\)[:500]\\)\n\")",
       "Bash(venv/Scripts/pip.exe show:*)",
       "Bash(ls:*)",
-      "Bash(venv/Scripts/python.exe -m uvicorn backend.main:app --reload --port 8000)"
+      "Bash(venv/Scripts/python.exe -m uvicorn backend.main:app --reload --port 8000)",
+      "Bash(pip install:*)"
     ]
   }
 }

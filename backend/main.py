@@ -11,21 +11,24 @@ sys.path.insert(0, str(Path(__file__).parent))
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routers import translate
+from database import init_db
+from routers import translate, history, glossary
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """应用生命周期管理"""
     print("[FastAPI] 启动")
+    await init_db()
+    print("[FastAPI] 数据库初始化完成")
     yield
     print("[FastAPI] 关闭")
 
 
 app = FastAPI(
     title="AI 翻译助手 API",
-    description="Phase 2 - Web MVP",
-    version="0.2.0",
+    description="Phase 3 - 体验打磨（持久化、术语库、限流、批量翻译）",
+    version="0.3.0",
     lifespan=lifespan,
 )
 
@@ -40,6 +43,8 @@ app.add_middleware(
 
 # 注册路由
 app.include_router(translate.router)
+app.include_router(history.router)
+app.include_router(glossary.router)
 
 
 @app.get("/healthz")
